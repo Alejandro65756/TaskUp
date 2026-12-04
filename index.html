@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskUp | Organiza tu tiempo</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark">✓</span><span>TaskUp</span></div>
+  <div class="workspace">ESPACIO PERSONAL <span>⌄</span></div>
+  <nav>
+    <button class="nav active" data-view="dashboard">▦ <span>Resumen</span></button>
+    <button class="nav" data-view="habits">✦ <span>Hábitos y rachas</span></button>
+    <button class="nav" data-view="calendar">▦ <span>Calendario</span></button>
+    <button class="nav" data-view="schedule">▤ <span>Horario</span></button>
+    <button class="nav" data-view="exams">✎ <span>Exámenes</span></button>
+    <button class="nav" data-view="tasks">☷ <span>Mis tareas</span></button>
+    <button class="nav" data-view="focus">◷ <span>Modo enfoque</span></button>
+  </nav>
+  <div class="side-bottom"><div class="mini-profile"><div class="avatar">T</div><div><b>Mi espacio</b><small>Plan personal</small></div><button class="dots-btn" id="settingsBtn" aria-label="Abrir ajustes">•••</button></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow" id="todayLabel">TU ESPACIO DE TRABAJO</div><h1 id="pageTitle">Resumen</h1></div><div class="top-actions"><button class="icon-btn info-top" id="infoBtn" title="Información de este apartado">ⓘ Información</button><button class="icon-btn" id="themeBtn" title="Cambiar tema">◐</button><button class="primary" id="addTop">＋ Nueva tarea</button></div></header>
+<section id="dashboard" class="view">
+  <div class="welcome"><div><span class="pill">✦ A por ello</span><h2>¡Hola! ¿Qué quieres conseguir hoy?</h2><p>Un paso pequeño también cuenta. Organiza tu día y avanza a tu ritmo.</p></div><div class="welcome-art">✦<span>✧</span></div></div>
+  <div class="stats">
+    <article class="stat"><div class="stat-label">Tareas totales <span>☷</span></div><strong id="statTotal">0</strong><small>En tu lista</small></article>
+    <article class="stat"><div class="stat-label">Completadas <span>✓</span></div><strong id="statDone">0</strong><small id="doneCaption">¡Buen trabajo!</small></article>
+    <article class="stat"><div class="stat-label">Pendientes <span>◷</span></div><strong id="statPending">0</strong><small>Un paso a la vez</small></article>
+    <article class="stat progress-stat"><div class="stat-label">Progreso <span>↗</span></div><strong id="statProgress">0%</strong><div class="progress"><span id="progressBar"></span></div></article>
+  </div>
+  <div class="section-head"><div><h3>Lo próximo</h3><p>Tus tareas más cercanas</p></div><button class="text-btn" data-goto="tasks">Ver todas →</button></div>
+  <div id="upcomingList" class="task-list"></div>
+</section>
+<section id="habits" class="view hidden">
+  <div class="welcome compact-welcome"><div><span class="pill">PEQUEÑOS PASOS, GRANDES LOGROS</span><h2>Construye hábitos que se mantengan.</h2><p>Marca tus hábitos cada día, sigue tus rachas y observa tu progreso semanal.</p></div></div>
+  <div class="habit-summary" id="habitSummary"></div>
+  <div class="section-head"><div><h3>Mis hábitos</h3><p>Marca lo que hayas completado hoy.</p></div></div>
+  <form class="habit-add" id="habitForm"><input id="habitName" maxlength="70" placeholder="Ej. Repasar 20 minutos" aria-label="Nombre del hábito" required><button class="primary" type="submit">＋ Añadir hábito</button></form>
+  <div id="habitList" class="habit-list"></div>
+  <div class="section-head habit-progress-head"><div><h3>Mi progreso visual</h3><p>Actividad de los últimos 7 días y constancia por hábito.</p></div></div>
+  <div class="habit-progress-grid"><article class="progress-panel"><h4>Esta semana</h4><div id="weeklyProgress" class="weekly-progress"></div></article><article class="progress-panel"><h4>Constancia</h4><div id="habitProgressBars" class="habit-progress-bars"></div></article></div>
+</section>
+<section id="calendar" class="view hidden">
+  <div class="calendar-toolbar"><div><h3 id="monthTitle">Mes</h3><p>Planifica de un vistazo</p></div><div class="calendar-controls"><button class="icon-btn" id="prevMonth">‹</button><button class="today-btn" id="todayBtn">Hoy</button><button class="icon-btn" id="nextMonth">›</button><button class="primary" id="calendarAdd">＋ Añadir</button></div></div>
+  <div class="calendar" id="calendarGrid"></div>
+  <div class="calendar-legend"><span><i class="dot purple"></i> Estudio</span><span><i class="dot teal"></i> Personal</span><span><i class="dot orange"></i> Trabajo</span></div>
+  <div class="section-head"><div><h3 id="selectedDateTitle">Tareas del día</h3><p>Pulsa una fecha para ver sus tareas</p></div></div><div id="dayTasks" class="task-list"></div>
+</section>
+<section id="schedule" class="view hidden">
+  <div class="section-head"><div><h3>Horario semanal</h3><p>Organiza tus clases y actividades recurrentes.</p></div><button class="primary" id="addClassBtn">＋ Añadir clase</button></div>
+  <div class="schedule-grid" id="scheduleGrid"></div>
+</section>
+<section id="exams" class="view hidden">
+  <div class="section-head"><div><h3>Exámenes y entregas importantes</h3><p>Guarda la fecha, asignatura y temas para preparar cada examen.</p></div><button class="primary" id="addExamBtn">＋ Añadir examen</button></div>
+  <div id="examList" class="task-list"></div>
+</section>
+<section id="tasks" class="view hidden">
+  <div class="toolbar"><input id="searchInput" placeholder="⌕  Buscar tareas..." aria-label="Buscar tareas"><select id="filterSelect"><option value="all">Todas las tareas</option><option value="pending">Pendientes</option><option value="done">Completadas</option><option value="today">Hoy</option><option value="upcoming">Próximas</option></select><select id="sortSelect"><option value="date">Ordenar: fecha</option><option value="priority">Ordenar: prioridad</option><option value="newest">Ordenar: recientes</option></select></div>
+  <div id="allTasks" class="task-list"></div>
+</section>
+<section id="focus" class="view hidden">
+  <div class="focus-card"><span class="pill">MODO ENFOQUE</span><h2>Una cosa a la vez.</h2><p>Elige una tarea y dedica un bloque de tiempo sin distracciones.</p><select id="focusTask"><option value="">Selecciona una tarea pendiente</option></select><div class="timer" id="timer">25:00</div><div class="timer-actions"><button class="primary" id="timerStart">▶ Empezar</button><button class="secondary" id="timerReset">↺ Reiniciar</button></div><small>Consejo: prueba 25 minutos de concentración y 5 de descanso.</small></div>
+</section>
+</main>
+</div>
+<dialog id="settingsDialog"><div class="info-content"><div class="dialog-head"><div><span class="eyebrow">PERSONALIZA TASKUP</span><h2>Ajustes</h2></div><button type="button" class="icon-btn" id="closeSettings">×</button></div>
+<label>Nombre de tu espacio<input id="spaceName" maxlength="40" placeholder="Mi espacio"></label>
+<label>Duración del enfoque<select id="focusDuration"><option value="15">15 minutos</option><option value="25">25 minutos</option><option value="45">45 minutos</option><option value="60">60 minutos</option></select></label>
+<label class="setting-check"><input type="checkbox" id="notifyEnabled"> Activar recordatorios del navegador</label><p class="muted-note">Los recordatorios dependen de los permisos y del navegador. La app no envía avisos si está cerrada.</p>
+<div class="settings-actions"><button class="secondary" id="exportData">Exportar mis datos</button><label class="secondary import-label">Importar copia<input type="file" id="importData" accept="application/json" hidden></label></div>
+<div class="dialog-actions"><button class="primary" id="saveSettings">Guardar ajustes</button></div></div></dialog>
+<dialog id="classDialog"><form id="classForm"><div class="dialog-head"><h2>Añadir clase</h2><button type="button" class="icon-btn" id="closeClass">×</button></div><label>Asignatura<input id="className" required maxlength="60" placeholder="Matemáticas"></label><div class="form-row"><label>Día<select id="classDay"><option value="0">Lunes</option><option value="1">Martes</option><option value="2">Miércoles</option><option value="3">Jueves</option><option value="4">Viernes</option><option value="5">Sábado</option><option value="6">Domingo</option></select></label><label>Hora<input id="classTime" type="time" required></label></div><label>Aula (opcional)<input id="classRoom" maxlength="30" placeholder="Aula 2"></label><div class="dialog-actions"><button type="button" class="secondary" id="cancelClass">Cancelar</button><button class="primary">Guardar clase</button></div></form></dialog>
+<dialog id="examDialog"><form id="examForm"><div class="dialog-head"><h2 id="examDialogTitle">Añadir examen</h2><button type="button" class="icon-btn" id="closeExam">×</button></div><label>Asignatura<input id="examName" required maxlength="60" placeholder="Historia"></label><label>Fecha<input id="examDate" type="date" required></label><label>Temas que entran<textarea id="examTopics" rows="3" placeholder="Tema 1, tema 2..."></textarea></label><div class="dialog-actions"><button type="button" class="secondary" id="cancelExam">Cancelar</button><button class="primary">Guardar examen</button></div></form></dialog>
+<dialog id="taskDialog"><form id="taskForm"><div class="dialog-head"><div><span class="eyebrow">NUEVA ACTIVIDAD</span><h2 id="dialogTitle">Crear tarea</h2></div><button type="button" class="icon-btn" id="closeDialog">×</button></div>
+<label>Título<input id="taskTitle" required maxlength="100" placeholder="Ej. Estudiar matemáticas"></label>
+<label>Descripción <textarea id="taskDescription" rows="3" placeholder="Añade algún detalle (opcional)"></textarea></label>
+<div class="form-row"><label>Categoría<select id="taskCategory"><option>Estudio</option><option>Personal</option><option>Trabajo</option></select></label><label>Prioridad<select id="taskPriority"><option value="normal">Normal</option><option value="high">Alta</option><option value="low">Baja</option></select></label></div>
+<label>Fecha límite<input id="taskDate" type="date"></label><div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Cancelar</button><button class="primary" type="submit">Guardar tarea</button></div></form></dialog>
+<dialog id="infoDialog" class="info-dialog"><div class="info-content"><div class="dialog-head"><div><span class="eyebrow">GUÍA DE TASKUP</span><h2 id="infoTitle">¿Qué es TaskUp?</h2></div><button type="button" class="icon-btn" id="closeInfo">×</button></div><div id="infoBody"></div><div class="dialog-actions"><button type="button" class="primary" id="gotIt">Entendido</button></div></div></dialog>
+<script src="app.js"></script>
+</body></html>
